@@ -1,0 +1,4 @@
+customer_segment,orders,units_sold,net_revenue,average_order_revenue
+Corporate,1551,8116,971162.18,626.15
+Consumer,2642,6702,792833.38,300.09
+Home Office,726,1964,232873.73,320.76
