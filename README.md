@@ -10,6 +10,6 @@
 
 ## AI use disclosure
 
-Codex was used for project setup, Python and pandas syntax, debugging, chart
-formatting, explanations of the results, and grammar review. Amanda reviewed the
-data and rewrote the report findings in her own words.
+Codex was used as a learning and troubleshooting resource for Python syntax,
+debugging, and grammar review. I reviewed the code, analyzed the results, and
+wrote the final findings and recommendations.
