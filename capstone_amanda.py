@@ -2,8 +2,17 @@
 ISM2411 Capstone — Retail Store Sales
 Author: Amanda Grossi Ferreira
 
-This program cleans a retail sales dataset, answers five business questions,
-exports summary tables, and creates charts for a capstone presentation.
+Business questions:
+1. Which product category drove the most net revenue, and how large was its share?
+2. Which region led net revenue, and how far ahead was it?
+3. How did Corporate customers differ from Consumers in total revenue and average revenue per order line?
+4. What seasonal pattern appeared, and which month was strongest?
+5. Which category created the largest return loss, and how concentrated was it?
+
+AI disclosure: Codex was used for project setup, Python and pandas syntax,
+debugging, question development, chart formatting, interpretation checks, and
+documentation support. Amanda reviewed the dataset, questions, results, and
+submission materials.
 """
 
 import os
@@ -330,6 +339,17 @@ def print_answers(df: pd.DataFrame, tables: dict[str, pd.DataFrame]) -> None:
     total_net_revenue = df["revenue"].sum()
     gross_sales = df.loc[df["revenue"] > 0, "revenue"].sum()
     total_return_cost = -df.loc[df["revenue"] < 0, "revenue"].sum()
+    category_share = category["net_revenue"] / total_net_revenue
+    second_region = tables["region_summary"].iloc[1]
+    region_lead = region["net_revenue"] - second_region["net_revenue"]
+    consumer = tables["segment_summary"].loc[
+        tables["segment_summary"]["customer_segment"] == "Consumer"
+    ].iloc[0]
+    fourth_quarter_revenue = monthly.loc[
+        monthly["month"].isin(["2025-10", "2025-11", "2025-12"]),
+        "net_revenue",
+    ].sum()
+    return_share = returns["return_cost"] / total_return_cost
 
     print("\n" + "=" * 72)
     print("ISM2411 CAPSTONE: RETAIL STORE SALES ANALYSIS")
@@ -343,23 +363,42 @@ def print_answers(df: pd.DataFrame, tables: dict[str, pd.DataFrame]) -> None:
     print(f"Returns: {currency(total_return_cost)}")
     print(f"Net revenue: {currency(total_net_revenue)}")
 
-    print("\n1. Which product category generated the most net revenue?")
-    print(f"   {category['product_category']} at {currency(category['net_revenue'])}.")
+    print("\n1. Which product category drove the most net revenue, and how large was its share?")
+    print(
+        f"   {category['product_category']} at {currency(category['net_revenue'])}, "
+        f"or {category_share:.1%} of total net revenue."
+    )
 
-    print("\n2. Which region generated the most net revenue?")
-    print(f"   {region['region']} at {currency(region['net_revenue'])}.")
+    print("\n2. Which region led net revenue, and how far ahead was it?")
+    print(
+        f"   {region['region']} at {currency(region['net_revenue'])}, leading "
+        f"{second_region['region']} by {currency(region_lead)}."
+    )
 
-    print("\n3. Which customer segment generated the most net revenue?")
-    print(f"   {segment['customer_segment']} at {currency(segment['net_revenue'])}.")
+    print(
+        "\n3. How did Corporate customers differ from Consumers in revenue "
+        "and average revenue per order line?"
+    )
+    print(
+        f"   Corporate generated {currency(segment['net_revenue'])} and averaged "
+        f"{currency(segment['average_order_revenue'])} per order line; Consumer generated "
+        f"{currency(consumer['net_revenue'])} and averaged "
+        f"{currency(consumer['average_order_revenue'])} per order line."
+    )
 
-    print("\n4. Which month generated the most net revenue?")
-    print(f"   {peak_month['month']} at {currency(peak_month['net_revenue'])}.")
+    print("\n4. What seasonal pattern appeared, and which month was strongest?")
+    print(
+        f"   {peak_month['month']} led at {currency(peak_month['net_revenue'])}; "
+        f"Q4 generated {currency(fourth_quarter_revenue)}, or "
+        f"{fourth_quarter_revenue / total_net_revenue:.1%} of annual net revenue."
+    )
 
-    print("\n5. Which category had the greatest value of returns?")
+    print("\n5. Which category created the largest return loss, and how concentrated was it?")
     print(
         f"   {returns['product_category']} at "
         f"{currency(returns['return_cost'])} across "
-        f"{int(returns['return_rows'])} return rows."
+        f"{int(returns['return_rows'])} return rows, or {return_share:.1%} of all "
+        "return value."
     )
     print("\nCharts saved in:", CHARTS_DIR)
     print("Summary tables saved in:", RESULTS_DIR)
