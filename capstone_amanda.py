@@ -9,12 +9,6 @@ Business questions:
 4. What seasonal pattern appeared, and which month was strongest?
 5. Which category created the largest return loss, and how concentrated was it?
 
-AI disclosure: Codex was used for project setup, Python and pandas syntax,
-debugging, question development, chart formatting, interpretation checks, and
-documentation support. Amanda reviewed the dataset, questions, results, and
-submission materials.
-"""
-
 import os
 from pathlib import Path
 
