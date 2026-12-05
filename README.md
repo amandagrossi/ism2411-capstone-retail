@@ -1,6 +1,6 @@
 # ISM2411 Capstone — Retail Store Sales
 
-**Capstone video:** Add the public YouTube link here after recording.
+[![Capstone video](https://img.youtube.com/vi/vbg2l4fm5ZY/0.jpg)](https://www.youtube.com/watch?v=vbg2l4fm5ZY)
 
 ## How to run
 
